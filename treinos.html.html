@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino do Aluno - Lincon</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #fff;
+    color: #111;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 28px;
+    border-bottom: 1px solid #ddd;
+}
+
+header img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* SECTIONS */
+.section {
+    margin-bottom: 50px;
+}
+
+.section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.section p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* TABS */
+.days-tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.days-tabs div {
+    background: #111;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.days-tabs div:hover,
+.days-tabs .active {
+    background: #ff3b3b;
+}
+
+/* DAY CARD */
+.day-card {
+    background: #f8f8f8;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.day-card h3 {
+    font-size: 22px;
+    color: #222;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.exercise {
+    margin-bottom: 20px;
+}
+
+.exercise h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.exec-button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 15px;
+    background: #111;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exec-img {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 12px;
+    display: none;
+}
+
+.close-btn {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #ff3b3b;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .days-tabs {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="https://i.postimg.cc/K8Yn2fXL/Captura-de-tela-2026-01-18-220311.png">
+    <div>LINCON</div>
+</header>
+
+<div class="container">
+
+    <!-- PERFIL -->
+    <div class="section">
+        <h2>Perfil do Aluno</h2>
+        <p><strong>Diagnóstico:</strong> LCA rompido, em fase de reabilitação com treino resistido.</p>
+        <p><strong>Objetivo:</strong> Recuperação funcional, fortalecimento dos músculos estabilizadores do joelho, melhora da propriocepção e reeducação do padrão de marcha.</p>
+        <p><strong>Período:</strong> 5 dias por semana</p>
+        <p><strong>Divisão:</strong> Segunda, Quarta e Sexta – Mecânico | Terça e Quinta – Propriocepção</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="section">
+        <h2>Treinos Semanais</h2>
+
+        <div class="days-tabs">
+            <div class="active" onclick="showDay('segunda')">Segunda</div>
+            <div onclick="showDay('terca')">Terça</div>
+            <div onclick="showDay('quarta')">Quarta</div>
+            <div onclick="showDay('quinta')">Quinta</div>
+            <div onclick="showDay('sexta')">Sexta</div>
+        </div>
+
+        <!-- SEGUNDA (sem botão) -->
+        <div class="day-card" id="segunda">
+            <h3>Segunda-feira — Treino Mecânico</h3>
+
+            <div class="exercise">
+                <h4>Leg Press</h4>
+                <p>4× 12 / 10 / 8 / 8 — Execução lenta</p>
+            </div>
+
+            <div class="exercise">
+                <h4>Cadeira Abdutora</h4>
+                <p>4× 12 / 10 / 8 / 8 — Execução lenta</p>
+            </div>
+
+            <div class="exercise">
+                <h4>Cadeira Flexora</h4>
+                <p>4× 12 / 10 / 8 / 8 — Execução lenta</p>
+            </div>
+
+            <div class="exercise">
+                <h4>Leg Press Unilateral</h4>
+                <p>4× 12 / 10 / 8 / 8 — Estabilidade</p>
+            </div>
+
+            <div class="exercise">
+                <h4>Panturrilha no Aparelho</h4>
+                <p>4× 25 / 20 / Máx / Máx — Execução lenta</p>
+            </div>
+
+            <div class="exercise">
+                <h4>Cadeira Adutora</h4>
+                <p>4× 12 / 10 / 8 / 8 — Execução lenta • Progressão</p>
+            </div>
+        </div>
+
+        <!-- TERÇA (com botão interno) -->
+        <div class="day-card" id="terca" style="display:none;">
+            <h3>Terça-feira — Peso do Corpo / Propriocepção</h3>
+
+            <!-- AGACHAMENTO -->
+            <div class="exercise">
+                <h4>Agachamento Livre c/ Halteres</h4>
+                <p>4× 12 / 10 / 8 / 8 — Progressão • Execução lenta</p>
+                <div class="exec-button" onclick="showExec(this,'https://meutreinador.com/wp-content/uploads/2023/12/01_AGACHAMENTO-COM-HALTERES.png')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- STIFF -->
+            <div class="exercise">
+                <h4>Stiff / Barra</h4>
+                <p>4× 12 / 10 / 8 / 8 — Execução lenta</p>
+                <div class="exec-button" onclick="showExec(this,'https://s.zst.com.br/cms-assets/2024/07/como-fazer-stiff.webp')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- SUMO -->
+            <div class="exercise">
+                <h4>Sumo</h4>
+                <p>4× 12 / 10 / 8 / 8 — Execução lenta</p>
+                <div class="exec-button" onclick="showExec(this,'https://static.wixstatic.com/media/2edbed_45449873ab3d413a878b35efb226b3b5~mv2.webp')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- ABDUÇÃO -->
+            <div class="exercise">
+                <h4>Abdução na Máquina / Polia</h4>
+                <p>4× 12 / 10 / 8 / 8 — Estabilidade</p>
+                <div class="exec-button" onclick="showExec(this,'https://karoldeliberato.com.br/wp-content/uploads/2023/04/image152.gif')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- STEP UP -->
+            <div class="exercise">
+                <h4>Step Up</h4>
+                <p>4× 12 / 10 / 8 / 8 — Estabilidade</p>
+                <div class="exec-button" onclick="showExec(this,'https://i.pinimg.com/564x/2b/67/5d/2b675d83ac2d401dd497e1591c321aa3.jpg')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+        </div>
+
+        <!-- QUARTA -->
+        <div class="day-card" id="quarta" style="display:none;">
+            <h3>Quarta-feira — Treino Mecânico</h3>
+            <p>Bike 30min — leve • moderado • pesado</p>
+        </div>
+
+        <!-- QUINTA (com botão interno) -->
+        <div class="day-card" id="quinta" style="display:none;">
+            <h3>Quinta-feira — Peso do Corpo / Propriocepção</h3>
+
+            <!-- ISO AGACHAMENTO -->
+            <div class="exercise">
+                <h4>Agachamento Isométrico c/ Carga</h4>
+                <p>4× 30 / 25 / 20 / 15 seg</p>
+                <div class="exec-button" onclick="showExec(this,'https://static.wixstatic.com/media/2edbed_9d85977b692b47b983090f11ee913560~mv2.jpg')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- AVANÇO -->
+            <div class="exercise">
+                <h4>Avanço c/ Halteres</h4>
+                <p>4× 12 / 10 / 8 / 8</p>
+                <div class="exec-button" onclick="showExec(this,'https://treinovital.com/wp-content/uploads/2024/04/2edbed_e97b9092747f48d5b3b1ba2b056210dcmv2.webp')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- EQUILIBRIO -->
+            <div class="exercise">
+                <h4>Equilíbrio</h4>
+                <p>4× 15 / 15 / 10 / 10</p>
+                <div class="exec-button" onclick="showExec(this,'https://image.tuasaude.com/media/article/3x/07/exercicios-de-propriocepcao-para-recuperacao-do-tornozelo_9022.jpg')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- BULGARO -->
+            <div class="exercise">
+                <h4>Búlgaro c/ Halteres</h4>
+                <p>4× 12 / 10 / 8 / 8</p>
+                <div class="exec-button" onclick="showExec(this,'https://www.hipertrofia.org/blog/wp-content/uploads/2018/09/agachamento-bulgaro-com-halteres.gif')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+
+            <!-- STIFF UNI -->
+            <div class="exercise">
+                <h4>Stiff Unilateral</h4>
+                <p>4× 12 / 10 / 8 / 8</p>
+                <div class="exec-button" onclick="showExec(this,'https://image.tuasaude.com/media/article/sm/rs/stiff_75587.gif')">COMO EXECUTAR</div>
+                <img class="exec-img">
+                <div class="close-btn" onclick="closeExec(this)">FECHAR</div>
+            </div>
+        </div>
+
+        <!-- SEXTA -->
+        <div class="day-card" id="sexta" style="display:none;">
+            <h3>Sexta-feira — Treino Mecânico</h3>
+
+            <p>Cadeira Extensora — 4× 12 / 10 / 8 / 8</p>
+            <p>Cadeira Abdutora — 4× 12 / 10 / 8 / 8</p>
+            <p>Mesa Flexora — 4× 12 / 10 / 8 / 8</p>
+            <p>Leg Press Unilateral — 4× 12 / 10 / 8 / 8</p>
+            <p>Panturrilha — 4× 25 / 20 / Máx / Máx</p>
+            <p>Cadeira Adutora — 4× 12 / 10 / 8 / 8</p>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+function showDay(day){
+    const days = ['segunda','terca','quarta','quinta','sexta'];
+    days.forEach(d => document.getElementById(d).style.display = 'none');
+    document.getElementById(day).style.display = 'block';
+
+    document.querySelectorAll('.days-tabs div').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.days-tabs div').forEach(tab => {
+        if(tab.textContent.toLowerCase().includes(day)) tab.classList.add('active');
+    });
+}
+
+function showExec(button, link){
+    const img = button.nextElementSibling;
+    const close = img.nextElementSibling;
+
+    img.src = link;
+    img.style.display = 'block';
+    close.style.display = 'inline-block';
+}
+
+function closeExec(button){
+    const img = button.previousElementSibling;
+
+    img.style.display = 'none';
+    img.src = "";
+    button.style.display = 'none';
+}
+</script>
+
+</body>
+</html>

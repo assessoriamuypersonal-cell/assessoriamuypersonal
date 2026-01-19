@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muy Personal</title>
+
+<style>
+/* ====== RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ====== HEADER ====== */
+header {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+/* LOGOS */
+.logo-desktop {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.logo-mobile {
+    display: none;
+}
+
+/* MENU DESKTOP */
+.menu-desktop {
+    display: flex;
+}
+
+/* MOBILE CONFIG */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-desktop {
+        display: none;
+    }
+
+    .logo-mobile {
+        display: block;
+        text-align: center;
+        width: 100%;
+        font-size: 32px;
+        font-weight: 900;
+        margin-top: 10px;
+    }
+
+    .menu-desktop {
+        display: none;
+    }
+
+    .nav-mobile {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 5px;
+        padding-bottom: 10px;
+    }
+
+    .nav-mobile a {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.hero img.active {
+    opacity: 1;
+}
+
+/* ===== HERO OVERLAY ===== */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.55);
+    z-index: 2;
+}
+
+/* ===== HERO TEXT ===== */
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    z-index: 3;
+    width: 90%;
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 0 0 25px #000;
+}
+
+.hero-subtext {
+    font-size: 17px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px #000;
+}
+
+/* BOTÃO */
+.hero button {
+    padding: 14px 26px;
+    font-size: 18px;
+    background: red;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+    text-align: center;
+    margin: 60px 0 20px;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+/* ===== SERVIÇOS ===== */
+.servicos {
+    background: #000;
+    color: #fff;
+    padding: 40px 20px;
+}
+
+.servico-card {
+    background: #111;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.servico-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.servico-card p {
+    font-size: 15px;
+}
+
+/* ===== SOBRE ===== */
+.sobre {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 19px;
+}
+
+/* ===== PROFISSIONAL ===== */
+.profissional-section {
+    padding: 40px 20px;
+}
+
+.prof-card {
+    display: flex;
+    background: #f4f4f4;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    gap: 20px;
+    align-items: center;
+}
+
+.prof-card img {
+    width: 170px;
+    height: 170px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.prof-info h2 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.prof-info p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+/* MOBILE PROFISSIONAL */
+@media (max-width: 768px) {
+    .prof-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .prof-card img {
+        width: 230px;
+        height: 230px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-area">
+        <h1 class="logo-desktop">Muy Personal</h1>
+        <h1 class="logo-mobile">MUY PERSONAL</h1>
+
+        <nav class="nav-mobile">
+            <a href="#servicos">Serviços</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#profissional">Profissional</a>
+        </nav>
+    </div>
+
+    <nav class="menu-desktop">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#profissional">Profissional</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <img src="https://blogfisioterapia.com.br/wp-content/uploads/2018/08/lca-1.jpg" class="active">
+    <img src="https://ortopedistadojoelho.com.br/wp-content/uploads/2021/03/exercicios-de-fortalecimento.png">
+    <img src="https://drarturcosta.com.br/wp-content/uploads/2025/08/recuperacao-pos-cirurgia-lca-1024x576.jpg">
+
+    <div class="hero-text">
+        <h1>Transforme Seu Potencial em Resultados Reais</h1>
+
+        <div class="hero-subtext">
+            Consultoria e treinamentos personalizados focados em performance e evolução contínua.
+        </div>
+
+        <!-- BOTÃO ATUALIZADO -->
+        <button onclick="window.location.href='treinos.html'">LINCON, CLIQUE AQUI</button>
+    </div>
+</section>
+
+<!-- SERVIÇOS -->
+<h2 class="section-title" id="servicos">Serviços</h2>
+
+<section class="servicos">
+    <div class="servico-card">
+        <h3>Mentorias Individuais</h3>
+        <p>Acompanhamento exclusivo para acelerar seus resultados.</p>
+    </div>
+
+    <div class="servico-card">
+        <h3>Treinamentos Personalizados</h3>
+        <p>Planos criados 100% sob medida para seus objetivos.</p>
+    </div>
+
+    <div class="servico-card">
+        <h3>Consultoria Profissional</h3>
+        <p>Estratégias reais para evolução pessoal e profissional.</p>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<h2 class="section-title" id="sobre">Sobre</h2>
+
+<section class="sobre">
+    O Muy Personal nasceu para redefinir o treinamento físico com metodologia baseada em evidências,
+    biomecânica aplicada e protocolos avançados de evolução e reabilitação.
+</section>
+
+<!-- PROFISSIONAL -->
+<h2 class="section-title" id="profissional">Profissional</h2>
+
+<section class="profissional-section">
+
+    <div class="prof-card">
+        <img src="https://i.postimg.cc/Tw7NJ1XW/Whats-App-Image-2026-01-18-at-21-14-34.jpg">
+
+        <div class="prof-info">
+            <h2>José Roberto Ribeiro Santana</h2>
+            <p><strong>CREF:</strong> 012609-G/BA</p>
+
+            <p><strong>Especializações:</strong><br>
+                Treinamento Resistido e Reabilitação<br>
+                Biomecânica Aplicada<br>
+                Treinamento de Alta Performance
+            </p>
+
+            <p><strong>Experiência:</strong><br>
+                Esporte Clube Bahia<br>
+                Triação Assessoria Esportiva<br>
+                Jardel Moura<br>
+                SESI SENAI
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<script>
+/* ====== HERO CAROUSEL ====== */
+let imgs = document.querySelectorAll(".hero img");
+let index = 0;
+
+setInterval(() => {
+    imgs[index].classList.remove("active");
+    index = (index + 1) % imgs.length;
+    imgs[index].classList.add("active");
+}, 2500);
+</script>
+
+</body>
+</html>
